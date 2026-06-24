@@ -189,7 +189,7 @@ public class HuyaParseService {
     private int parseInt(String value, int defaultValue) {
         try {
             return Integer.parseInt(value);
-        } catch (Exception e) {
+        } catch (Exception _) {
             return defaultValue;
         }
     }
@@ -197,7 +197,7 @@ public class HuyaParseService {
     private long parseLong(String value, long defaultValue) {
         try {
             return Long.parseLong(value);
-        } catch (Exception e) {
+        } catch (Exception _) {
             return defaultValue;
         }
     }

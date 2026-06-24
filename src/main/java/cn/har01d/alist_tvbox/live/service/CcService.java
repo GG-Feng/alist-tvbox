@@ -175,7 +175,7 @@ public class CcService implements LivePlatform {
         String cid = json.get("data").get(id).get("channel_id").asText();
         url = "https://cc.163.com/live/channel/?channelids=" + cid;
         var response = restTemplate.getForObject(url, CcRoomsResponse.class);
-        var room = response.getData().get(0);
+        var room = response.getData().getFirst();
         MovieDetail detail = new MovieDetail();
         detail.setVod_id(tid);
         detail.setVod_name(room.getTitle());

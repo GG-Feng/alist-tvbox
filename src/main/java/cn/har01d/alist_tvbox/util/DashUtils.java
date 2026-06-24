@@ -51,14 +51,14 @@ public final class DashUtils {
         if (dash == null) {
             String url = "";
             if (!data.getDurl().isEmpty()) {
-                url = data.getDurl().get(0).getUrl();
+                url = data.getDurl().getFirst().getUrl();
             } else if (!data.getDurls().isEmpty()) {
-                url = data.getDurls().get(0).getDurl().get(0).getUrl();
+                url = data.getDurls().getFirst().getDurl().getFirst().getUrl();
             } else if (data.getVideoInfo() != null) {
                 if (!data.getVideoInfo().getDurl().isEmpty()) {
-                    url = data.getVideoInfo().getDurl().get(0).getUrl();
+                    url = data.getVideoInfo().getDurl().getFirst().getUrl();
                 } else {
-                    url = data.getVideoInfo().getDurls().get(0).getDurl().get(0).getUrl();
+                    url = data.getVideoInfo().getDurls().getFirst().getDurl().getFirst().getUrl();
                 }
             }
             Map<String, Object> map = new HashMap<>();
@@ -158,15 +158,17 @@ public final class DashUtils {
         String type = media.getMimeType().split("/")[0];
         String baseUrl = media.getBaseUrl().replace("&", "&amp;");
         return String.format(Locale.getDefault(),
-                "<AdaptationSet>\n" +
-                        "<ContentComponent contentType=\"%s\"/>\n" +
-                        "<Representation id=\"%s\" bandwidth=\"%s\" codecs=\"%s\" mimeType=\"%s\" %s startWithSAP=\"%s\">\n" +
-                        "<BaseURL>%s</BaseURL>\n" +
-                        "<SegmentBase indexRange=\"%s\">\n" +
-                        "<Initialization range=\"%s\"/>\n" +
-                        "</SegmentBase>\n" +
-                        "</Representation>\n" +
-                        "</AdaptationSet>\n",
+                """
+                <AdaptationSet>
+                <ContentComponent contentType="%s"/>
+                <Representation id="%s" bandwidth="%s" codecs="%s" mimeType="%s" %s startWithSAP="%s">
+                <BaseURL>%s</BaseURL>
+                <SegmentBase indexRange="%s">
+                <Initialization range="%s"/>
+                </SegmentBase>
+                </Representation>
+                </AdaptationSet>
+                """,
                 type,
                 id, media.getBandwidth(), media.getCodecs(), media.getMimeType(), params, media.getStartWithSap(),
                 baseUrl,
@@ -176,12 +178,13 @@ public final class DashUtils {
 
     private static String getMpd(Dash dash, String videoList, String audioList) {
         return String.format(Locale.getDefault(),
-                "<MPD xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"urn:mpeg:dash:schema:mpd:2011\" xsi:schemaLocation=\"urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd\" type=\"static\" mediaPresentationDuration=\"PT%sS\" minBufferTime=\"PT%sS\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\">\n" +
-                        "<Period duration=\"PT%sS\" start=\"PT0S\">\n" +
-                        "%s\n" +
-                        "%s\n" +
-                        "</Period>\n" +
-                        "</MPD>",
+                """
+                <MPD xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:mpeg:dash:schema:mpd:2011" xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd" type="static" mediaPresentationDuration="PT%sS" minBufferTime="PT%sS" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011">
+                <Period duration="PT%sS" start="PT0S">
+                %s
+                %s
+                </Period>
+                </MPD>""",
                 dash.getDuration(), dash.getMinBufferTime(),
                 dash.getDuration(),
                 videoList,

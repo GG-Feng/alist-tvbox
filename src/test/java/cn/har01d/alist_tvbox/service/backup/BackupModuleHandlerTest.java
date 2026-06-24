@@ -64,8 +64,8 @@ class BackupModuleHandlerTest {
         List<Map<String, Object>> items = handler.exportItems();
 
         assertThat(items).hasSize(1);
-        assertThat(items.get(0)).containsKey("password");
-        assertThat(items.get(0).get("password")).isEqualTo("secret-hash");
+        assertThat(items.getFirst()).containsKey("password");
+        assertThat(items.getFirst().get("password")).isEqualTo("secret-hash");
     }
 
     @Test
@@ -113,8 +113,8 @@ class BackupModuleHandlerTest {
         List<Map<String, Object>> items = handler.exportItems();
 
         assertThat(items).hasSize(1);
-        assertThat(items.get(0)).containsKey("content");
-        assertThat(items.get(0).get("content")).isEqualTo("{\"channels\":[]}");
+        assertThat(items.getFirst()).containsKey("content");
+        assertThat(items.getFirst().get("content")).isEqualTo("{\"channels\":[]}");
     }
 
     @Test
@@ -133,7 +133,7 @@ class BackupModuleHandlerTest {
         List<Map<String, Object>> items = handler.exportItems();
 
         assertThat(items).hasSize(1);
-        assertThat(items.get(0)).doesNotContainKey("content");
-        assertThat(items.get(0).get("name")).isEqualTo("spider");
+        assertThat(items.getFirst()).doesNotContainKey("content");
+        assertThat(items.getFirst().get("name")).isEqualTo("spider");
     }
 }

@@ -71,7 +71,7 @@ public final class DriveId {
         try {
             toType(parts[0]);
             return true;
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException _) {
             return false;
         }
     }

@@ -14,22 +14,22 @@ class UtilsTest {
     @Test
     void test() {
         String[] parts = "1~~~/xad/xs/1.mp4".split("~~~");
-        System.out.println(Arrays.asList(parts));
+        IO.println(Arrays.asList(parts));
         parts = "1^/xad/xs/1.mp4".split("\\^");
-        System.out.println(Arrays.asList(parts));
-        System.out.println("axaxa".replace("a", "H"));
-        System.out.println(Utils.byte2size(4096));
-        System.out.println(Utils.byte2size(6000));
-        System.out.println(Utils.byte2size(600*1024*1024));
-        System.out.println(Utils.byte2size(512*1024*1024L));
-        System.out.println(Utils.byte2size((long) (715.3*1024*1024)));
-        System.out.println(Utils.byte2size((long) (12.163*1024*1024*1024L)));
-        System.out.println(Utils.byte2size(24*1024*1024*1024L));
+        IO.println(Arrays.asList(parts));
+        IO.println("axaxa".replace("a", "H"));
+        IO.println(Utils.byte2size(4096));
+        IO.println(Utils.byte2size(6000));
+        IO.println(Utils.byte2size(600 * 1024 * 1024));
+        IO.println(Utils.byte2size(512 * 1024 * 1024L));
+        IO.println(Utils.byte2size((long) (715.3 * 1024 * 1024)));
+        IO.println(Utils.byte2size((long) (12.163 * 1024 * 1024 * 1024L)));
+        IO.println(Utils.byte2size(24 * 1024 * 1024 * 1024L));
     }
 
     @Test
     void getCommonPrefix() {
-        System.out.println(Utils.getCommonPrefix(List.of("Test S01E1", "Test S01E2", "Test S01E3")));
+        IO.println(Utils.getCommonPrefix(List.of("Test S01E1", "Test S01E2", "Test S01E3")));
     }
 
     @Test

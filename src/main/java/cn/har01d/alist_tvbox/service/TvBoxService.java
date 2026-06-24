@@ -591,7 +591,7 @@ public class TvBoxService {
                 continue;
             }
             String name = getName(meta);
-            List<Meta> metas = map.computeIfAbsent(name, id -> new ArrayList<>());
+            List<Meta> metas = map.computeIfAbsent(name, _ -> new ArrayList<>());
             metas.add(meta);
         }
 
@@ -631,7 +631,7 @@ public class TvBoxService {
         String name = TextUtils.fixName(keyword);
         MovieList result = search(type, "", name, 1);
         if (result.getTotal() > 0) {
-            return getDetail("", result.getList().get(0).getVod_id());
+            return getDetail("", result.getList().getFirst().getVod_id());
         }
         return result;
     }
@@ -1004,7 +1004,7 @@ public class TvBoxService {
         try {
             Integer siteId = Integer.parseInt(id);
             return siteService.getById(siteId);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             // ignore
         }
 
@@ -1269,7 +1269,7 @@ public class TvBoxService {
         Set<String> added = new HashSet<>();
         for (Meta meta : list) {
             String name = getName(meta);
-            List<Meta> metas = map.computeIfAbsent(name, id -> new ArrayList<>());
+            List<Meta> metas = map.computeIfAbsent(name, _ -> new ArrayList<>());
             metas.add(meta);
         }
 
@@ -1498,7 +1498,7 @@ public class TvBoxService {
         }
 
         if (!subtitles.isEmpty()) {
-            result.put("subt", subtitles.get(0).getUrl());
+            result.put("subt", subtitles.getFirst().getUrl());
         }
 
         result.put("subs", subtitles);
@@ -1767,7 +1767,7 @@ public class TvBoxService {
         if (ID_PATH.matcher(path).matches()) {
             String[] ids = path.split("\\-");
             List<Meta> list = metaRepository.findAllById(Arrays.stream(ids).map(Integer::parseInt).collect(Collectors.toList()));
-            Meta meta = list.get(0);
+            Meta meta = list.getFirst();
             if (!tenantService.valid(meta.getPath())) {
                 return null;
             }
@@ -1882,7 +1882,7 @@ public class TvBoxService {
         try {
             proxyService.getPath(Integer.parseInt(value));
             return true;
-        } catch (Exception e) {
+        } catch (Exception _) {
             return false;
         }
     }
@@ -1905,7 +1905,7 @@ public class TvBoxService {
         List<FileItem> files = aListService.browse(1, path);
         for (FileItem item : files) {
             if (isMediaFormat(item.getName())) {
-                files.add(0, new FileItem("m3u8", path + "/~m3u8", 2));
+                files.addFirst(new FileItem("m3u8", path + "/~m3u8", 2));
                 break;
             }
         }
@@ -1923,7 +1923,7 @@ public class TvBoxService {
         List<String> list = new ArrayList<>();
         list.add("#EXTM3U");
         MovieList movieList = getPlaylist("detail", site, path);
-        MovieDetail detail = movieList.getList().get(0);
+        MovieDetail detail = movieList.getList().getFirst();
         String[] folders = detail.getVod_play_from().split("\\$\\$\\$");
         int i = 0;
         for (String folder : folders) {
@@ -2468,7 +2468,7 @@ public class TvBoxService {
                 log.debug("cover url: {}", cover);
                 movie.setVod_pic(cover);
             }
-        } catch (Exception e) {
+        } catch (Exception _) {
             // ignore
         }
     }
@@ -2577,7 +2577,7 @@ public class TvBoxService {
                     }
                 }
             }
-        } catch (Exception ignored) {
+        } catch (Exception _) {
         }
 
         // Second: replace localhost with external address for non-.strm files
@@ -2717,7 +2717,7 @@ public class TvBoxService {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(ip, 9978), 20);
             return true;
-        } catch (IOException e) {
+        } catch (IOException _) {
             return false;
         }
     }

@@ -36,7 +36,7 @@ public class SystemController {
             InetAddress addr = InetAddress.getLocalHost();
             ip = addr.getHostAddress();
             hostname = addr.getHostName();
-        } catch (UnknownHostException e) {
+        } catch (UnknownHostException _) {
             // ignore
         }
 
@@ -59,7 +59,7 @@ public class SystemController {
                 case "postgresql": dbType = "PostgreSQL"; break;
                 default: dbType = dbProduct;
             }
-        } catch (Exception e) {
+        } catch (Exception _) {
             // 数据库不可达时不影响系统信息接口；DB 字段留空
         }
 

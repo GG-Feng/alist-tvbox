@@ -524,7 +524,7 @@ public class BiliBiliService {
         ResponseEntity<BiliBiliFavListResponse> response = restTemplate.exchange(url, HttpMethod.GET, entity, BiliBiliFavListResponse.class);
         log.debug("getFavlist: {}", response.getBody());
         List<FilterValue> filters = response.getBody().getData().getList().stream().map(e -> new FilterValue(e.getTitle(), String.valueOf(e.getId()))).collect(Collectors.toList());
-        favId = filters.get(0).getV();
+        favId = filters.getFirst().getV();
         return List.of(new Filter("sort", "排序", filters4), new Filter("type", "分类", filters));
     }
 
@@ -730,7 +730,7 @@ public class BiliBiliService {
     private String playCount(String view) {
         try {
             return playCount(Integer.parseInt(view));
-        } catch (Exception e) {
+        } catch (Exception _) {
             return "";
         }
     }
@@ -1672,7 +1672,7 @@ public class BiliBiliService {
             try {
                 MovieList movieList = getUpPlaylist("up$" + info.getOwner().getMid(), client);
                 movieDetail.setVod_play_from(movieDetail.getVod_play_from() + "$$$UP主视频");
-                String others = movieList.getList().get(0).getVod_play_url();
+                String others = movieList.getList().getFirst().getVod_play_url();
                 movieDetail.setVod_play_url(movieDetail.getVod_play_url() + "$$$" + others);
             } catch (Exception e) {
                 log.warn("get UP playlist failed", e);
@@ -1914,7 +1914,7 @@ public class BiliBiliService {
             }
 
             BiliBiliPlay data = res.getData() == null ? res.getResult() : res.getData();
-            result.put("url", data.getDurl().get(0).getUrl());
+            result.put("url", data.getDurl().getFirst().getUrl());
         }
         String cookie = entity.getHeaders().getFirst("Cookie");
         Map<String, String> headers = new HashMap<>();
@@ -1983,7 +1983,7 @@ public class BiliBiliService {
             sub.setLang("");
             sub.setFormat("application/x-subrip");
             sub.setUrl("");
-            list.add(0, sub);
+            list.addFirst(sub);
         }
         log.debug("subtitles: {}", list);
         return list;
@@ -2297,7 +2297,7 @@ public class BiliBiliService {
             String play = "";
             try {
                 play = archive.get("stat").get("play").asText() + "播放 ";
-            } catch (Exception e) {
+            } catch (Exception _) {
                 // ignore
             }
             movieDetail.setVod_remarks(play + archive.get("duration_text").asText());

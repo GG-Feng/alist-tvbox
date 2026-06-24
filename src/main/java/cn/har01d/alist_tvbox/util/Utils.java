@@ -90,12 +90,12 @@ public final class Utils {
     }
 
     public static String getCommonPrefix(List<String> names, boolean pretty) {
-        if (names.size() > 1 && names.get(0).isEmpty()) {
+        if (names.size() > 1 && names.getFirst().isEmpty()) {
             names = names.subList(1, names.size());
         }
         int n = names.size();
         if (n < 5) return "";
-        String ans = names.get(0);
+        String ans = names.getFirst();
         for (int i = 1; i < n; i++) {
             int j = 0;
             while (j < ans.length() && j < names.get(i).length() && ans.charAt(j) == names.get(i).charAt(j)) {
@@ -386,7 +386,7 @@ public final class Utils {
     public static Collection<File> listFiles(Path path, String... ext) {
         try {
             return FileUtils.listFiles(path.toFile(), ext, false);
-        } catch (UncheckedIOException e) {
+        } catch (UncheckedIOException _) {
             return List.of();
         }
     }

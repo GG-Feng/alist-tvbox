@@ -120,13 +120,12 @@ public final class H2SqlConverter {
     }
 
     private static String columnList(String table, Dialect dialect) {
-        String[] cols;
-        switch (table) {
-            case "movie" -> cols = MOVIE_COLS;
-            case "meta" -> cols = META_COLS;
-            case "alias" -> cols = ALIAS_COLS;
-            default -> cols = new String[0];
-        }
+        String[] cols = switch (table) {
+            case "movie" -> MOVIE_COLS;
+            case "meta" -> META_COLS;
+            case "alias" -> ALIAS_COLS;
+            default -> new String[0];
+        };
         String yearQuoted = dialect == Dialect.MYSQL ? "`year`" : "\"year\"";
         StringBuilder sb = new StringBuilder("(");
         for (int i = 0; i < cols.length; i++) {

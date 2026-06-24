@@ -78,7 +78,7 @@ public class HuyaWup extends TarsStructBase {
         int length;
         try {
             length = buffer.getInt();
-        } catch (Exception e) {
+        } catch (Exception _) {
             return;
         }
 

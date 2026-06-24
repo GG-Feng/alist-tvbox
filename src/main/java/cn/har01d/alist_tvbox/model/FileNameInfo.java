@@ -50,7 +50,7 @@ public class FileNameInfo implements Comparable<FileNameInfo> {
                 text = text.substring(1);
             }
             return Double.parseDouble(text);
-        } catch (Exception e) {
+        } catch (Exception _) {
             int index = NUMBERS.indexOf(text.substring(0, 1));
             if (index >= 0) {
                 if (index == 10 && text.length() == 2) {

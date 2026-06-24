@@ -144,7 +144,7 @@ public class IndexService {
             if (Files.exists(path)) {
                 List<String> lines = Files.readAllLines(path);
                 if (!lines.isEmpty()) {
-                    settingRepository.save(new Setting(INDEX_VERSION, lines.get(0).trim()));
+                    settingRepository.save(new Setting(INDEX_VERSION, lines.getFirst().trim()));
                 }
             }
         } catch (Exception e) {
@@ -156,7 +156,7 @@ public class IndexService {
             if (Files.exists(path)) {
                 List<String> lines = Files.readAllLines(path);
                 if (!lines.isEmpty()) {
-                    settingRepository.save(new Setting(DOCKER_VERSION, lines.get(0).trim()));
+                    settingRepository.save(new Setting(DOCKER_VERSION, lines.getFirst().trim()));
                 }
             }
         } catch (Exception e) {
@@ -170,7 +170,7 @@ public class IndexService {
                 if (lines.isEmpty()) {
                     log.warn("App version not found: {}", path);
                 } else {
-                    settingRepository.save(new Setting(APP_VERSION, lines.get(0).trim()));
+                    settingRepository.save(new Setting(APP_VERSION, lines.getFirst().trim()));
                 }
             } else {
                 log.warn("App version file not found: {}", path);
@@ -184,7 +184,7 @@ public class IndexService {
             if (Files.exists(path)) {
                 List<String> lines = Files.readAllLines(path);
                 if (!lines.isEmpty()) {
-                    settingRepository.save(new Setting(ALIST_VERSION, lines.get(0).trim()));
+                    settingRepository.save(new Setting(ALIST_VERSION, lines.getFirst().trim()));
                 }
             }
         } catch (Exception e) {
@@ -220,7 +220,7 @@ public class IndexService {
         String remote;
         try {
             remote = getGitHubVersion("https://raw.githubusercontent.com/xiaoyaliu00/data/main/version.txt");
-        } catch (ResourceAccessException e) {
+        } catch (ResourceAccessException _) {
             remote = restTemplate.getForObject("https://d.har01d.cn/version.txt", String.class);
         }
         return Utils.trim(remote);
@@ -350,7 +350,7 @@ public class IndexService {
         if (info.exists()) {
             try {
                 return FileUtils.readFileToString(info, StandardCharsets.UTF_8);
-            } catch (Exception e) {
+            } catch (Exception _) {
                 // ignore
             }
         }
@@ -362,7 +362,7 @@ public class IndexService {
             File file = Files.createTempFile(String.valueOf(site.getId()), ".info").toFile();
             FileUtils.copyURLToFile(new URL(url), file);
             return FileUtils.readFileToString(file, StandardCharsets.UTF_8);
-        } catch (Exception e) {
+        } catch (Exception _) {
             // ignore
         }
         return "";
@@ -539,7 +539,7 @@ public class IndexService {
     private ShareInfo getShareInfo(Site site, String path) {
         try {
             return aListService.getShareInfo(site, path);
-        } catch (BadRequestException e) {
+        } catch (BadRequestException _) {
             return null;
         }
     }
@@ -928,7 +928,7 @@ public class IndexService {
     private FsResponse listFiles(IndexContext context, String path) {
         try {
             return aListService.listFiles(context.getSite(), path, 1, 5000);
-        } catch (BadRequestException e) {
+        } catch (BadRequestException _) {
             return null;
         }
     }
@@ -1054,7 +1054,7 @@ public class IndexService {
     private String decodeUrl(String url) {
         try {
             return URLDecoder.decode(url, StandardCharsets.UTF_8);
-        } catch (Exception e) {
+        } catch (Exception _) {
             return url;
         }
     }

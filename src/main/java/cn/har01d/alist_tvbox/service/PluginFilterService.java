@@ -302,7 +302,7 @@ public class PluginFilterService {
             }
             String path = Arrays.stream(segments, 4, segments.length).collect(Collectors.joining("/"));
             return "https://github.com/" + segments[0] + "/" + segments[1] + "/raw/refs/heads/" + segments[3] + "/" + path;
-        } catch (Exception e) {
+        } catch (Exception _) {
             return source;
         }
     }
@@ -394,7 +394,7 @@ public class PluginFilterService {
             if (!json.isBlank()) {
                 try {
                     return parseSchemaJson(json);
-                } catch (Exception ignored) {
+                } catch (Exception _) {
                     return null;
                 }
             }
@@ -411,7 +411,7 @@ public class PluginFilterService {
         }
         try {
             return parseSchemaJson(json);
-        } catch (Exception ignored) {
+        } catch (Exception _) {
             return null;
         }
     }
@@ -591,7 +591,7 @@ public class PluginFilterService {
                 return Double.parseDouble(value);
             }
             return Integer.parseInt(value);
-        } catch (NumberFormatException ignored) {
+        } catch (NumberFormatException _) {
             return value;
         }
     }

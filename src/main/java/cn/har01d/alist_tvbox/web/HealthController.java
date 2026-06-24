@@ -148,7 +148,7 @@ public class HealthController {
     public static void recordApiCall(String api, long durationMs) {
         requestCounter.incrementAndGet();
 
-        ApiMetrics metrics = apiMetricsMap.computeIfAbsent(api, k -> new ApiMetrics());
+        ApiMetrics metrics = apiMetricsMap.computeIfAbsent(api, _ -> new ApiMetrics());
         metrics.count++;
         metrics.lastDurationMs = durationMs;
         metrics.totalDurationMs += durationMs;

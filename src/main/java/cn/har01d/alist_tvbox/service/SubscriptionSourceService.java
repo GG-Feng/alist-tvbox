@@ -132,7 +132,7 @@ public class SubscriptionSourceService {
                 throw new NotFoundException("内置源不存在");
             }
             Map<String, BuiltinSubscriptionSourceState> settings = readBuiltinSettings();
-            BuiltinSubscriptionSourceState state = settings.computeIfAbsent(siteKey, ignored -> new BuiltinSubscriptionSourceState());
+            BuiltinSubscriptionSourceState state = settings.computeIfAbsent(siteKey, _ -> new BuiltinSubscriptionSourceState());
             state.setName(StringUtils.trimToNull(update.name()));
             state.setEnabled(update.enabled());
             if (state.getSortOrder() == null || state.getSortOrder() < 1) {
@@ -158,7 +158,7 @@ public class SubscriptionSourceService {
         for (String id : ids) {
             if (id.startsWith("builtin-")) {
                 String siteKey = id.substring("builtin-".length());
-                BuiltinSubscriptionSourceState state = settings.computeIfAbsent(siteKey, ignored -> new BuiltinSubscriptionSourceState());
+                BuiltinSubscriptionSourceState state = settings.computeIfAbsent(siteKey, _ -> new BuiltinSubscriptionSourceState());
                 state.setSortOrder(order++);
                 if (state.getEnabled() == null) {
                     state.setEnabled(true);
@@ -299,7 +299,7 @@ public class SubscriptionSourceService {
         try {
             return objectMapper.readValue(value, new TypeReference<>() {
             });
-        } catch (Exception e) {
+        } catch (Exception _) {
             return new HashMap<>();
         }
     }

@@ -611,7 +611,7 @@ public class EmbyService {
         String json = postJson(url, body, headers);
         var media = objectMapper.readValue(json, EmbyMediaSources.class);
         log.debug("{}", media);
-        var embyPlayInfo = new EmbyPlayInfo(emby, info, parts[1], media.getSessionId(), media.getItems().get(0).getId(), media.getItems().get(0).getRunTimeTicks());
+        var embyPlayInfo = new EmbyPlayInfo(emby, info, parts[1], media.getSessionId(), media.getItems().getFirst().getId(), media.getItems().getFirst().getRunTimeTicks());
 
         if (last != null) {
             try {
@@ -648,7 +648,7 @@ public class EmbyService {
         }
         Map<String, Object> result = new HashMap<>();
         result.put("url", urls);
-        result.put("subs", getSubtitles(emby, media.getItems().get(0)));
+        result.put("subs", getSubtitles(emby, media.getItems().getFirst()));
         result.put("header", "{\"User-Agent\": \"" + ua + "\"}");
         result.put("parse", 0);
         log.debug("{}", result);

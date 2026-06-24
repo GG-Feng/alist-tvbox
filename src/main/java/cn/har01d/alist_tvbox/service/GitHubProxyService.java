@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.*;
 import java.util.concurrent.*;
@@ -35,7 +34,7 @@ public class GitHubProxyService {
     private volatile boolean isBenchmarking = false;
 
     public GitHubProxyService() {
-        this(Paths.get(GITHUB_PROXY_FILE));
+        this(Path.of(GITHUB_PROXY_FILE));
     }
 
     GitHubProxyService(Path githubProxyFile) {
@@ -223,7 +222,7 @@ public class GitHubProxyService {
             String host = new java.net.URL(normalizedUrl).getHost();
             node.setHost(host);
             node.setLabel(host);
-        } catch (Exception e) {
+        } catch (Exception _) {
             node.setHost("");
             node.setLabel("无效 URL");
         }
@@ -439,6 +438,6 @@ public class GitHubProxyService {
      */
     public String readFromFile() {
         List<String> proxies = readProxyListFromFile();
-        return proxies.isEmpty() ? "" : proxies.get(0);
+        return proxies.isEmpty() ? "" : proxies.getFirst();
     }
 }

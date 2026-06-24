@@ -123,7 +123,7 @@ public class UserService {
             log.debug("Updating existing admin user credentials from {}", credentialsPath);
             List<String> lines = Files.readAllLines(credentialsPath, StandardCharsets.UTF_8);
             if (lines.size() >= 2) {
-                String username = lines.get(0).trim();
+                String username = lines.getFirst().trim();
                 String password = lines.get(1).trim();
 
                 if (!username.isEmpty() && !password.isEmpty()) {

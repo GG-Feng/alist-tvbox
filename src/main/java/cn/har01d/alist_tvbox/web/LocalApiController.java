@@ -65,7 +65,7 @@ public class LocalApiController {
             if (deleteTokenFile) {
                 try {
                     Files.deleteIfExists(tokenFile);
-                } catch (Exception ignored) {
+                } catch (Exception _) {
                 }
             }
         }
@@ -106,7 +106,7 @@ public class LocalApiController {
             if (authorized) {
                 try {
                     Files.deleteIfExists(tokenFile);
-                } catch (Exception ignored) {
+                } catch (Exception _) {
                 }
             }
         }

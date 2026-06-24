@@ -35,13 +35,13 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import static cn.har01d.alist_tvbox.util.Constants.ALIST_RESTART_REQUIRED;
 import static cn.har01d.alist_tvbox.util.Constants.ALIST_START_TIME;
@@ -300,7 +300,7 @@ public class AListLocalService {
             String sql = "SELECT 1 FROM " + tableName + " WHERE id = ? LIMIT 1";
             Integer result = alistJdbcTemplate.queryForObject(sql, new Object[]{id}, Integer.class);
             return result != null;
-        } catch (EmptyResultDataAccessException e) {
+        } catch (EmptyResultDataAccessException _) {
             return false;
         }
     }
@@ -414,7 +414,7 @@ public class AListLocalService {
             builder.command("pkill", "-f", Utils.getAListPath("alist"));
             builder.directory(new File(Utils.getAListPath("")));
             Process process = builder.start();
-            process.waitFor(1, TimeUnit.SECONDS);
+            process.waitFor(Duration.ofSeconds(1));
             aListStatus = 0;
         } catch (Exception e) {
             throw new IllegalStateException(e);

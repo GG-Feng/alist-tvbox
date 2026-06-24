@@ -301,7 +301,7 @@ public class TelegramService {
                 List<Message> list = future.get(remaining, TimeUnit.MILLISECONDS);
                 total += list.size();
                 result.add(channel + "$$$" + list.stream().filter(e -> e.getContent().contains("http")).map(Message::toZxString).collect(Collectors.joining("##")));
-            } catch (InterruptedException e) {
+            } catch (InterruptedException _) {
                 Thread.currentThread().interrupt();
                 log.warn("Search interrupted for channel: {}", channel);
                 break;
@@ -813,7 +813,7 @@ public class TelegramService {
                 log.debug("cover url: {}", cover);
                 movie.setVod_pic(cover);
             }
-        } catch (Exception e) {
+        } catch (Exception _) {
             // ignore
         }
     }
@@ -1316,7 +1316,7 @@ public class TelegramService {
         }
         try {
             return Instant.parse(value);
-        } catch (Exception e) {
+        } catch (Exception _) {
             return Instant.now();
         }
     }
@@ -1381,7 +1381,7 @@ public class TelegramService {
             try {
                 List<Message> result = future.get(remaining, TimeUnit.MILLISECONDS);
                 results.addAll(result);
-            } catch (TimeoutException e) {
+            } catch (TimeoutException _) {
                 incompleteFutures.add(future);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -1422,11 +1422,11 @@ public class TelegramService {
     public List<Message> loadFromWeb(String username, int page) throws IOException {
         String before = "";
         if (page > 1) {
-            before = lastId.get(username + "-" + (page - 1), key -> "");
+            before = lastId.get(username + "-" + (page - 1), _ -> "");
         }
         List<Message> list = searchFromWeb(username, "", before);
         if (!list.isEmpty()) {
-            int id = list.get(0).getId();
+            int id = list.getFirst().getId();
             lastId.put(username + "-" + page, String.valueOf(id));
         }
         List<Message> result = list.stream().filter(e -> e.getType() != null).sorted(Comparator.comparingInt(Message::getId).reversed()).toList();
@@ -1516,7 +1516,7 @@ public class TelegramService {
                         result.add(line);
                     }
                 }
-            } catch (InterruptedException e) {
+            } catch (InterruptedException _) {
                 Thread.currentThread().interrupt();
                 log.warn("Search interrupted for channel: {}", currentChannel);
                 break;

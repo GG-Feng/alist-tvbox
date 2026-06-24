@@ -69,7 +69,7 @@ public class Index115Extractor {
             walk.sorted(java.util.Collections.reverseOrder()).forEach(path -> {
                 try {
                     Files.deleteIfExists(path);
-                } catch (IOException ignored) {
+                } catch (IOException _) {
                 }
             });
         }

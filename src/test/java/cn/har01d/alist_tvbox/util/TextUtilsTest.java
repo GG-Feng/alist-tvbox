@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,7 +48,7 @@ class TextUtilsTest {
     void loadShares() {
         List<Share> list = new ArrayList<>();
 
-        Path path = Paths.get("data/alishare_list.txt");
+        Path path = Path.of("data/alishare_list.txt");
         if (Files.exists(path)) {
             try {
                 log.info("loading share list from file");
@@ -72,14 +71,14 @@ class TextUtilsTest {
 
     @Test
     void minDistance() {
-        System.out.println(TextUtils.minDistance("03 - 200 A.M", "01"));
-        System.out.println(TextUtils.minDistance("03 - 200 A.M", "02"));
-        System.out.println(TextUtils.minDistance("03 - 200 A.M", "03"));
-        System.out.println(TextUtils.minDistance("03 - 200 A.M", "04"));
+        IO.println(TextUtils.minDistance("03 - 200 A.M", "01"));
+        IO.println(TextUtils.minDistance("03 - 200 A.M", "02"));
+        IO.println(TextUtils.minDistance("03 - 200 A.M", "03"));
+        IO.println(TextUtils.minDistance("03 - 200 A.M", "04"));
 
-        System.out.println(TextUtils.minDistance("03", "01"));
-        System.out.println(TextUtils.minDistance("03", "02"));
-        System.out.println(TextUtils.minDistance("03", "03"));
-        System.out.println(TextUtils.minDistance("03", "04"));
+        IO.println(TextUtils.minDistance("03", "01"));
+        IO.println(TextUtils.minDistance("03", "02"));
+        IO.println(TextUtils.minDistance("03", "03"));
+        IO.println(TextUtils.minDistance("03", "04"));
     }
 }

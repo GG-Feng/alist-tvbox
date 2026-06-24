@@ -174,7 +174,7 @@ public class BackupModuleHandler<T> {
             Map<Object, Object> idByKey = repository.findAll().stream()
                 .map(e -> objectMapper.convertValue(e, MAP_TYPE))
                 .filter(m -> m.get(keyField) != null && m.get("id") != null)
-                .collect(Collectors.toMap(m -> m.get(keyField), m -> m.get("id"), (a, b) -> a));
+                .collect(Collectors.toMap(m -> m.get(keyField), m -> m.get("id"), (a, _) -> a));
             for (Map<String, Object> item : items) {
                 Object key = item.get(keyField);
                 Object existingId = key == null ? null : idByKey.get(key);
@@ -229,7 +229,7 @@ public class BackupModuleHandler<T> {
             .collect(Collectors.toList());
         Map<Object, Object> idByKey = existing.stream()
             .filter(m -> m.get(keyField) != null && m.get("id") != null)
-            .collect(Collectors.toMap(m -> m.get(keyField), m -> m.get("id"), (a, b) -> a));
+            .collect(Collectors.toMap(m -> m.get(keyField), m -> m.get("id"), (a, _) -> a));
         Set<Long> existingIds = existing.stream()
             .map(m -> asLong(m.get("id")))
             .collect(Collectors.toSet());

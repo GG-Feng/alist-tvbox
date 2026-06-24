@@ -176,7 +176,7 @@ public class GuangyapanOfflineDownloadHandler implements OfflineDownloadHandler 
         String token = getAccessToken(account);
         try {
             return exchange(url, method, token, body);
-        } catch (HttpClientErrorException.Unauthorized e) {
+        } catch (HttpClientErrorException.Unauthorized _) {
             log.info("guangyapan token expired, refreshing for accountId={}", account.getId());
             String newToken = refreshToken(account);
             return exchange(url, method, newToken, body);

@@ -191,7 +191,7 @@ public class TaskService {
 
             try {
                 Thread.sleep(1000);
-            } catch (InterruptedException e) {
+            } catch (InterruptedException _) {
                 break;
             }
         }

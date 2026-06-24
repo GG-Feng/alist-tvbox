@@ -65,7 +65,7 @@ class TokenFilterTest {
         request.addHeader("X-API-KEY", "old-key");
         MockHttpServletResponse response = new MockHttpServletResponse();
 
-        tokenFilter.doFilter(request, response, (req, resp) -> {
+        tokenFilter.doFilter(request, response, (_, _) -> {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             assertEquals("client", authentication.getPrincipal());
         });

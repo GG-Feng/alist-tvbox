@@ -310,8 +310,9 @@ class ShareLinkTest {
     void importShares() {
         SharesDto dto = new SharesDto();
         dto.setType(0);
-        dto.setContent("/AT分享/天翼/电视剧/凡人修仙传(2025) https://cloud.189.cn/t/aEZNj2nYBVFz\n" +
-                "/AT分享/天翼/电视剧/定风波(2025) https://cloud.189.cn/t/ri6FbmquUNRz?pwd=1234");
+        dto.setContent("""
+                /AT分享/天翼/电视剧/凡人修仙传(2025) https://cloud.189.cn/t/aEZNj2nYBVFz
+                /AT分享/天翼/电视剧/定风波(2025) https://cloud.189.cn/t/ri6FbmquUNRz?pwd=1234""");
 
         Mockito.when(restTemplate.exchange(anyString(), any(), any(), any(Class.class))).thenReturn(new ResponseEntity<>(Map.of("code", 200), HttpStatus.OK));
         Mockito.when(shareRepository.existsByPath(any())).thenReturn(false);
@@ -326,8 +327,9 @@ class ShareLinkTest {
         assertEquals("1234", share.getPassword());
 
         dto.setType(0);
-        dto.setContent("/AT分享/天翼/电视剧/凡人修仙传(2025) 9:aEZNj2nYBVFz\n" +
-                "/AT分享/天翼/电视剧/定风波(2025) 9:ri6FbmquUNRz 7744 1234");
+        dto.setContent("""
+                /AT分享/天翼/电视剧/凡人修仙传(2025) 9:aEZNj2nYBVFz
+                /AT分享/天翼/电视剧/定风波(2025) 9:ri6FbmquUNRz 7744 1234""");
         count = shareService.importShares(dto);
         assertEquals(2, count);
         Mockito.verify(shareRepository, Mockito.times(4)).save(captor.capture());
@@ -338,8 +340,9 @@ class ShareLinkTest {
         assertEquals("1234", share.getPassword());
 
         dto.setType(9);
-        dto.setContent("/AT分享/天翼/电视剧/凡人修仙传(2025) aEZNj2nYBVFz\n" +
-                "/AT分享/天翼/电视剧/定风波(2025) NrUZRf26fABj root asdf");
+        dto.setContent("""
+                /AT分享/天翼/电视剧/凡人修仙传(2025) aEZNj2nYBVFz
+                /AT分享/天翼/电视剧/定风波(2025) NrUZRf26fABj root asdf""");
         count = shareService.importShares(dto);
         assertEquals(2, count);
         Mockito.verify(shareRepository, Mockito.times(6)).save(captor.capture());
@@ -349,8 +352,9 @@ class ShareLinkTest {
         assertEquals("asdf", share.getPassword());
 
         dto.setType(9);
-        dto.setContent("/AT分享/天翼/电视剧/凡人修仙传(2025) aEZNj2nYBVFz\n" +
-                "/AT分享/天翼/电视剧/定风波(2025) FJriMrei26v2");
+        dto.setContent("""
+                /AT分享/天翼/电视剧/凡人修仙传(2025) aEZNj2nYBVFz
+                /AT分享/天翼/电视剧/定风波(2025) FJriMrei26v2""");
         count = shareService.importShares(dto);
         assertEquals(2, count);
         Mockito.verify(shareRepository, Mockito.times(8)).save(captor.capture());
@@ -360,8 +364,9 @@ class ShareLinkTest {
         assertEquals("", share.getPassword());
 
         dto.setType(0);
-        dto.setContent("/AT分享/天翼/电视剧/凡人修仙传(2025) aEZNj2nYBVFz\n" +
-                "/AT分享/天翼/电视剧/定风波(2025) https://cloud.189.cn/t/ri6FbmquUNRz");
+        dto.setContent("""
+                /AT分享/天翼/电视剧/凡人修仙传(2025) aEZNj2nYBVFz
+                /AT分享/天翼/电视剧/定风波(2025) https://cloud.189.cn/t/ri6FbmquUNRz""");
         count = shareService.importShares(dto);
         assertEquals(2, count);
         Mockito.verify(shareRepository, Mockito.times(10)).save(captor.capture());

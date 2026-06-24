@@ -252,7 +252,7 @@ public class SubscriptionService {
             sub.setSid("0");
             sub.setName("默认");
             sub.setUrl("");
-            list.add(0, sub);
+            list.addFirst(sub);
 
             for (Subscription subscription : list) {
                 if (StringUtils.isBlank(subscription.getSid())) {
@@ -464,7 +464,7 @@ public class SubscriptionService {
         site.put("type", 3);
         site.put("api", "/cat/youtube.js");
         site.put("ext", "YOUTUBE_EXT");
-        sites.add(0, site);
+        sites.addFirst(site);
 
         site = new HashMap<>();
         site.put("key", "bilibili");
@@ -472,7 +472,7 @@ public class SubscriptionService {
         site.put("type", 3);
         site.put("api", "/cat/bilibili.js");
         site.put("ext", "BILIBILI_EXT");
-        sites.add(0, site);
+        sites.addFirst(site);
 
         site = new HashMap<>();
         site.put("key", "xiaoya-alist");
@@ -480,7 +480,7 @@ public class SubscriptionService {
         site.put("type", 3);
         site.put("api", "/cat/xiaoya_alist.js");
         site.put("ext", "VOD_EXT");
-        sites.add(0, site);
+        sites.addFirst(site);
 
         site = new HashMap<>();
         site.put("key", "xiaoya-tvbox");
@@ -488,7 +488,7 @@ public class SubscriptionService {
         site.put("type", 3);
         site.put("api", "/cat/xiaoya.js");
         site.put("ext", "VOD1_EXT");
-        sites.add(0, site);
+        sites.addFirst(site);
 
         sites = getSites(config, "pan");
         Map<String, Object> ext = new HashMap<>();
@@ -499,12 +499,12 @@ public class SubscriptionService {
         ext.put("search", true);
         ext.put("headers", Map.of("Authorization", "ALIST_TOKEN"));
         if (!sites.isEmpty()) {
-            List<Map<String, Object>> list = (List<Map<String, Object>>) sites.get(0).get("ext");
+            List<Map<String, Object>> list = (List<Map<String, Object>>) sites.getFirst().get("ext");
             if (list == null) {
                 list = new ArrayList<>();
-                sites.get(0).put("ext", list);
+                sites.getFirst().put("ext", list);
             }
-            list.add(0, ext);
+            list.addFirst(ext);
         }
     }
 
@@ -672,8 +672,7 @@ public class SubscriptionService {
         for (Map<String, Object> site : list) {
             Object obj = site.get("ext");
             String api = (String) site.get("api");
-            if (obj instanceof String) {
-                String ext = (String) obj;
+            if (obj instanceof String ext) {
                 String text = ext;
                 if (tokenUrl != null) {
                     text = text.replace("http://127.0.0.1:9978/file/tvfan/token.txt", tokenUrl)
@@ -686,8 +685,7 @@ public class SubscriptionService {
                     log.info("replace token url in ext: {}", ext);
                     site.put("ext", text);
                 }
-            } else if (obj instanceof Map) {
-                Map map = (Map) obj;
+            } else if (obj instanceof Map map) {
                 if (tokenUrl != null && "file://TV/ali_token.txt".equals(map.get("token"))) {
                     map.put("token", tokenUrl);
                 }
@@ -766,12 +764,12 @@ public class SubscriptionService {
             Object order = a.get("order");
             if (order == null) {
                 return 9000;
-            } else if (order instanceof Integer) {
-                return (Integer) order;
+            } else if (order instanceof Integer integer) {
+                return integer;
             } else {
                 try {
                     return Integer.parseInt(order.toString());
-                } catch (NumberFormatException e) {
+                } catch (NumberFormatException _) {
                     return 9000;
                 }
             }
@@ -866,7 +864,7 @@ public class SubscriptionService {
         }
         Object sitesBlacklist = source.get("sites-blacklist");
         if (sitesBlacklist instanceof List<?> list && !list.isEmpty()) {
-            List<Object> sites = (List<Object>) result.computeIfAbsent("sites", k -> new ArrayList<>());
+            List<Object> sites = (List<Object>) result.computeIfAbsent("sites", _ -> new ArrayList<>());
             for (Object o : list) {
                 if (!sites.contains(o)) {
                     sites.add(o);
@@ -1161,7 +1159,7 @@ public class SubscriptionService {
                 config.put(name, overrideList);
             } else if (obj instanceof List) {
                 List<Object> list = (List<Object>) config.get(name);
-                if ((list.isEmpty() || list.get(0) instanceof String) || (overrideList.isEmpty() || overrideList.get(0) instanceof String)) {
+                if ((list.isEmpty() || list.getFirst() instanceof String) || (overrideList.isEmpty() || overrideList.getFirst() instanceof String)) {
                     list.addAll(overrideList);
                 } else {
                     List<Map<String, Object>> configList = (List<Map<String, Object>>) config.get(name);
@@ -1598,7 +1596,7 @@ public class SubscriptionService {
 
         try {
             return objectMapper.readValue(json, Map.class);
-        } catch (Exception e) {
+        } catch (Exception _) {
             // ignore
         }
 
@@ -1621,7 +1619,7 @@ public class SubscriptionService {
             } else if (configKey != null) {
                 try {
                     return objectMapper.readValue(json, Map.class);
-                } catch (Exception e) {
+                } catch (Exception _) {
                     // ignore
                 }
                 json = ECB(content, configKey);

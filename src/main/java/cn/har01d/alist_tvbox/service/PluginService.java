@@ -163,12 +163,12 @@ public class PluginService {
                     downloadedPlugin = downloadPluginData(normalizedPluginUrl);
                 } catch (RuntimeException e) {
                     if (existing != null) {
-                        transactionTemplate.execute(status -> markRefreshFailure(existing.getId(), e.getMessage()));
+                        transactionTemplate.execute(_ -> markRefreshFailure(existing.getId(), e.getMessage()));
                     }
                     throw e;
                 }
                 if (existing != null) {
-                    Plugin plugin = transactionTemplate.execute(status -> {
+                    Plugin plugin = transactionTemplate.execute(_ -> {
                         Plugin current = pluginRepository.findById(existing.getId()).orElseThrow(NotFoundException::new);
                         current.setUrl(normalizedPluginUrl);
                         return refresh(current, downloadedPlugin, entry.externalId());
@@ -179,7 +179,7 @@ public class PluginService {
                         failed.add(normalizedPluginUrl + ": " + (plugin == null ? "刷新失败" : plugin.getLastError()));
                     }
                 } else {
-                    Plugin saved = transactionTemplate.execute(status -> createImportedPlugin(normalizedPluginUrl, downloadedPlugin, entry.externalId(), entry.valid()));
+                    Plugin saved = transactionTemplate.execute(_ -> createImportedPlugin(normalizedPluginUrl, downloadedPlugin, entry.externalId(), entry.valid()));
                     if (saved != null) {
                         created.add(saved.getName());
                     }
@@ -275,7 +275,7 @@ public class PluginService {
         if (!urlChanged && !externalIdChanged) {
             return;
         }
-        transactionTemplate.execute(status -> {
+        transactionTemplate.execute(_ -> {
             Plugin plugin = pluginRepository.findById(existing.getId()).orElseThrow(NotFoundException::new);
             if (urlChanged) {
                 plugin.setUrl(url);
@@ -335,7 +335,7 @@ public class PluginService {
                 if (StringUtils.isNotBlank(body)) {
                     return candidate;
                 }
-            } catch (Exception ignored) {
+            } catch (Exception _) {
                 // try next candidate
             }
         }

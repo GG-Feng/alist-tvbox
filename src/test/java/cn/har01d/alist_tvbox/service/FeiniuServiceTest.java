@@ -95,7 +95,7 @@ class FeiniuServiceTest {
         var result = feiniuService.list("1-0-library-guid", null, 1);
 
         assertThat(result.getList()).hasSize(1);
-        assertThat(result.getList().get(0).getVod_remarks()).isEqualTo("7.8");
+        assertThat(result.getList().getFirst().getVod_remarks()).isEqualTo("7.8");
     }
 
     @Test
@@ -126,7 +126,7 @@ class FeiniuServiceTest {
         var result = feiniuService.list("1-0-library-guid", null, 1);
 
         assertThat(result.getList()).hasSize(1);
-        assertThat(result.getList().get(0).getVod_remarks()).isEmpty();
+        assertThat(result.getList().getFirst().getVod_remarks()).isEmpty();
     }
 
     @Test
@@ -150,7 +150,7 @@ class FeiniuServiceTest {
         var result = feiniuService.category();
 
         assertThat(result.getCategories()).hasSize(1);
-        assertThat(result.getCategories().get(0).getType_id()).isEqualTo("1-0-636b0918be9a4b50beaab50778554407");
+        assertThat(result.getCategories().getFirst().getType_id()).isEqualTo("1-0-636b0918be9a4b50beaab50778554407");
     }
 
     @Test
@@ -177,7 +177,7 @@ class FeiniuServiceTest {
         var result = feiniuService.category("test-token", "http://127.0.0.1:4567");
 
         assertThat(result.getCategories()).hasSize(1);
-        assertThat(result.getCategories().get(0).getCover())
+        assertThat(result.getCategories().getFirst().getCover())
                 .isEqualTo("http://127.0.0.1:4567/feiniu-img/test-token?site=1&path=/18/19/demo.webp");
     }
 
@@ -496,7 +496,7 @@ class FeiniuServiceTest {
         feiniu.setToken("");
 
         when(feiniuRepository.findById(1)).thenReturn(Optional.of(feiniu));
-        when(apiClient.login(feiniu)).thenAnswer(invocation -> {
+        when(apiClient.login(feiniu)).thenAnswer(_ -> {
             feiniu.setFnosToken("fnos-token");
             feiniu.setFnosLongToken("fnos-long-token");
             return "token";
@@ -586,7 +586,7 @@ class FeiniuServiceTest {
         var result = feiniuService.detail("1-2-video-guid");
 
         assertThat(result.getList()).hasSize(1);
-        assertThat(result.getList().get(0).getVod_play_url()).isEqualTo("第 1 集$1-2-episode-guid");
+        assertThat(result.getList().getFirst().getVod_play_url()).isEqualTo("第 1 集$1-2-episode-guid");
     }
 
     @Test

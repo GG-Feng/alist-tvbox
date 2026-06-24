@@ -58,7 +58,7 @@ public class Message {
 
         try {
             this.time = Instant.parse(time);
-        } catch (Exception e) {
+        } catch (Exception _) {
             this.time = Instant.now();
         }
     }

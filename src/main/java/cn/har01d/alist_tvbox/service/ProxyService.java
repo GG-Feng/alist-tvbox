@@ -227,7 +227,7 @@ public class ProxyService {
         HttpURLConnection urlConnection = openConnection(url, headers);
         urlConnection.setRequestMethod(request.getMethod());
         response.setStatus(urlConnection.getResponseCode());
-        urlConnection.getHeaderFields().forEach((key, value) -> response.setHeader(key, value.get(0)));
+        urlConnection.getHeaderFields().forEach((key, value) -> response.setHeader(key, value.getFirst()));
         copyAndCloseInput(urlConnection.getInputStream(), response.getOutputStream());
     }
 

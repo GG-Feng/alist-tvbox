@@ -32,8 +32,8 @@ class Index115ClientTest {
         var items = client.browse(site, "", "", "");
         server.verify();
         assertEquals(1, items.size());
-        assertEquals("sw1", items.get(0).getShareCode());
-        assertEquals("Lib", items.get(0).getName());
+        assertEquals("sw1", items.getFirst().getShareCode());
+        assertEquals("Lib", items.getFirst().getName());
     }
 
     @Test
@@ -42,7 +42,7 @@ class Index115ClientTest {
                 .andRespond(withSuccess("{\"code\":200,\"data\":{\"total\":1,\"items\":[{\"FileID\":\"f1\",\"ShareCode\":\"sw1\",\"ReceiveCode\":\"6666\",\"Name\":\"a.mkv\",\"IsDir\":false}]}}", MediaType.APPLICATION_JSON));
         var data = client.search(site, "foo", 1, 20);
         assertEquals(1, data.getTotal());
-        assertEquals("f1", data.getItems().get(0).getFileId());
+        assertEquals("f1", data.getItems().getFirst().getFileId());
     }
 
     @Test

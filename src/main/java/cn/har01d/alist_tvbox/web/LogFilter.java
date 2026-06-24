@@ -48,7 +48,7 @@ public class LogFilter extends OncePerRequestFilter {
 
         try {
             return URLDecoder.decode(text, "UTF-8");
-        } catch (Exception e) {
+        } catch (Exception _) {
             return text;
         }
     }

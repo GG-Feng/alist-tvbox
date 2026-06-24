@@ -308,7 +308,7 @@ public class ThunderOfflineDownloadHandler implements OfflineDownloadHandler {
             String payload = new String(java.util.Base64.getUrlDecoder().decode(parts[1]));
             ObjectNode json = (ObjectNode) objectMapper.readTree(payload);
             return json.path("sub").asText("");
-        } catch (Exception e) {
+        } catch (Exception _) {
             return "";
         }
     }

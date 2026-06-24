@@ -140,13 +140,12 @@ public class SyncData {
         if (obj == null) {
             return null;
         }
-        if (obj instanceof List) {
-            List<?> list = (List<?>) obj;
+        if (obj instanceof List<?> list) {
             if (list.isEmpty()) {
                 return (List<T>) list;
             }
             // 检查第一个元素类型
-            Object first = list.get(0);
+            Object first = list.getFirst();
             if (elementType.isInstance(first)) {
                 // 已经是正确类型
                 return (List<T>) list;

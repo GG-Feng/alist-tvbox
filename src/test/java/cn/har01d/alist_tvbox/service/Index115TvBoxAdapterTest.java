@@ -54,8 +54,8 @@ class Index115TvBoxAdapterTest {
         var ml = adapter.list(s, "/", 1, 100);
 
         assertEquals(2, ml.getList().size());
-        assertEquals("Lib", ml.getList().get(0).getVod_name());
-        assertEquals("9$101$1", ml.getList().get(0).getVod_id());
+        assertEquals("Lib", ml.getList().getFirst().getVod_name());
+        assertEquals("9$101$1", ml.getList().getFirst().getVod_id());
         verify(proxyService).generatePath(s, Index115PathCodec.shareRoot("sw1", "6666"));
     }
 
@@ -101,8 +101,8 @@ class Index115TvBoxAdapterTest {
         List<MovieDetail> list = adapter.search(s, "foo");
 
         assertEquals(1, list.size());
-        assertEquals("a.mkv", list.get(0).getVod_name());
-        assertEquals("9$f1$1", list.get(0).getVod_id());
+        assertEquals("a.mkv", list.getFirst().getVod_name());
+        assertEquals("9$f1$1", list.getFirst().getVod_id());
     }
 
     private Index115File file(String fileId, String sc, String rc, String name, boolean dir) {

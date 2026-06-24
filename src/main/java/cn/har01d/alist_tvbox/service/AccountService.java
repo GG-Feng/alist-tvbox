@@ -253,7 +253,7 @@ public class AccountService {
                 log.info("read refresh token from file");
                 List<String> lines = Files.readAllLines(path);
                 if (!lines.isEmpty()) {
-                    return lines.get(0).trim();
+                    return lines.getFirst().trim();
                 }
             } catch (Exception e) {
                 log.warn("", e);
@@ -269,7 +269,7 @@ public class AccountService {
                 log.info("read open token from file");
                 List<String> lines = Files.readAllLines(path);
                 if (!lines.isEmpty()) {
-                    return lines.get(0).trim();
+                    return lines.getFirst().trim();
                 }
             } catch (Exception e) {
                 log.warn("", e);
@@ -292,7 +292,7 @@ public class AccountService {
                 List<String> lines = Files.readAllLines(pass);
                 if (!lines.isEmpty()) {
                     login.setUsername("guest");
-                    login.setPassword(lines.get(0));
+                    login.setPassword(lines.getFirst());
                     login.setEnabled(true);
                 }
             }
@@ -703,8 +703,8 @@ public class AccountService {
             List<Map<String, Object>> rewards = (List<Map<String, Object>>) signInLog.get("rewards");
             CheckinLog log = new CheckinLog();
             log.setDate(date);
-            log.setName(rewards.get(0).get("name").toString());
-            log.setStatus(rewards.get(0).get("status").toString());
+            log.setName(rewards.getFirst().get("name").toString());
+            log.setStatus(rewards.getFirst().get("status").toString());
             if ("notStart".equals(log.getStatus())) {
                 break;
             }

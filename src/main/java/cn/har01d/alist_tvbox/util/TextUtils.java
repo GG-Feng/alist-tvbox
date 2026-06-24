@@ -631,7 +631,7 @@ public class TextUtils {
                 if (end > start + 1) {
                     name = name.substring(start + 1, end);
                 }
-            } catch (Exception e) {
+            } catch (Exception _) {
                 // ignore
             }
         }

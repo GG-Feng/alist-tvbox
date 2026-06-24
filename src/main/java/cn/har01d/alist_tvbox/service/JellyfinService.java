@@ -834,7 +834,7 @@ public class JellyfinService {
         String url = jellyfin.getUrl() + "/Items/" + parts[1] + "/PlaybackInfo";
         var media = restTemplate.exchange(url, HttpMethod.POST, entity, EmbyMediaSources.class).getBody();
 
-        var jellyfinPlayInfo = new JellyfinPlayInfo(jellyfin, info, parts[1], media.getSessionId(), media.getItems().get(0).getId(), media.getItems().get(0).getRunTimeTicks());
+        var jellyfinPlayInfo = new JellyfinPlayInfo(jellyfin, info, parts[1], media.getSessionId(), media.getItems().getFirst().getId(), media.getItems().getFirst().getRunTimeTicks());
 
         if (last != null) {
             try {
@@ -852,7 +852,7 @@ public class JellyfinService {
             restTemplate.exchange(url, HttpMethod.POST, entity, String.class);
 
             url = jellyfin.getUrl() + "/Sessions/Playing/Progress";
-            entity = new HttpEntity<>(jellyfinPlayInfo.getProgress(media.getItems().get(0).getRunTimeTicks() * 2 / 3 / 10000), headers);
+            entity = new HttpEntity<>(jellyfinPlayInfo.getProgress(media.getItems().getFirst().getRunTimeTicks() * 2 / 3 / 10000), headers);
             restTemplate.exchange(url, HttpMethod.POST, entity, String.class);
         } catch (Exception e) {
             log.warn("start playing", e);
@@ -870,7 +870,7 @@ public class JellyfinService {
         }
         Map<String, Object> result = new HashMap<>();
         result.put("url", urls);
-        result.put("subs", getSubtitles(jellyfin, media.getItems().get(0)));
+        result.put("subs", getSubtitles(jellyfin, media.getItems().getFirst()));
         result.put("header", "{\"User-Agent\": \"" + ua + "\"}");
         result.put("parse", 0);
         log.debug("{}", result);

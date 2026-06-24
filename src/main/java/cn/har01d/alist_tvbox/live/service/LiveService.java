@@ -116,7 +116,7 @@ public class LiveService {
             if (platform.getType().equals(parts[0])) {
                 result = platform.detail(tid, client);
                 if (!result.getList().isEmpty()) {
-                    result.getList().get(0).setVod_director(platform.getName());
+                    result.getList().getFirst().setVod_director(platform.getName());
                 }
                 cache.put(tid, result);
                 return result;

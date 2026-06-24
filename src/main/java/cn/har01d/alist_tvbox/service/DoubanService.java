@@ -133,7 +133,7 @@ public class DoubanService {
             if (Files.exists(path)) {
                 List<String> lines = Files.readAllLines(path);
                 if (!lines.isEmpty()) {
-                    settingRepository.save(new Setting(MOVIE_VERSION, lines.get(0).trim()));
+                    settingRepository.save(new Setting(MOVIE_VERSION, lines.getFirst().trim()));
                 }
             }
         } catch (Exception e) {
@@ -189,7 +189,7 @@ public class DoubanService {
         String table = "id_generator";
         try {
             jdbcTemplate.execute("UPDATE " + table + " SET NEXT_ID = 500000 WHERE ENTITY_NAME = 'meta'");
-        } catch (Exception e) {
+        } catch (Exception _) {
             jdbcTemplate.execute("INSERT INTO " + table + " VALUES ('meta', 500000)");
         }
         settingRepository.save(new Setting("fix_meta_id", "true"));
@@ -443,7 +443,7 @@ public class DoubanService {
 
             List<Movie> movies = movieRepository.getByName(name);
             if (movies != null && !movies.isEmpty()) {
-                return movies.get(0);
+                return movies.getFirst();
             }
 
             String newName = TextUtils.updateName(name);
@@ -459,7 +459,7 @@ public class DoubanService {
 
                 movies = movieRepository.getByName(name);
                 if (movies != null && !movies.isEmpty()) {
-                    return movies.get(0);
+                    return movies.getFirst();
                 }
             }
         } catch (Exception e) {
@@ -689,7 +689,7 @@ public class DoubanService {
             } finally {
                 try {
                     Thread.sleep(2000L);
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                     Thread.interrupted();
                 }
             }
@@ -827,7 +827,7 @@ public class DoubanService {
         try {
             log.info("刮削: {} {}", name, year);
             return search(name, year);
-        } catch (IOException e) {
+        } catch (IOException _) {
             return null;
         }
     }

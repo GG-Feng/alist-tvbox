@@ -32,7 +32,7 @@ public class CircuitBreaker {
      * 检查断路器是否打开
      */
     public boolean isOpen(String name) {
-        CircuitState state = circuits.computeIfAbsent(name, k -> new CircuitState());
+        CircuitState state = circuits.computeIfAbsent(name, _ -> new CircuitState());
 
         if (!state.open) {
             return false;
@@ -72,7 +72,7 @@ public class CircuitBreaker {
      * 记录失败
      */
     public void recordFailure(String name) {
-        CircuitState state = circuits.computeIfAbsent(name, k -> new CircuitState());
+        CircuitState state = circuits.computeIfAbsent(name, _ -> new CircuitState());
 
         int failures = state.failureCount.incrementAndGet();
         state.lastFailTime.set(System.currentTimeMillis());

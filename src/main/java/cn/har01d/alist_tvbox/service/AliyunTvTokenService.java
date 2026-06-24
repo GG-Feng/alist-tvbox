@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Slf4j
 @Service
@@ -42,7 +43,7 @@ public class AliyunTvTokenService {
                 .defaultHeader("Host", "api.extscreen.com")
                 .build();
         this.uniqueId = UUID.randomUUID().toString().replace("-", "");
-        this.wifimac = String.valueOf((long) (Math.random() * 9e11) + (long) 1e11);
+        this.wifimac = String.valueOf((long) (ThreadLocalRandom.current().nextDouble() * 9e11) + (long) 1e11);
     }
 
     public Map<String, String> getQrcodeUrl() {

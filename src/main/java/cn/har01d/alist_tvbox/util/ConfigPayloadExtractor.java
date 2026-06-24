@@ -212,7 +212,7 @@ public final class ConfigPayloadExtractor {
                         StandardCharsets.UTF_8
                 );
 
-            } catch (Exception ignore) {
+            } catch (Exception _) {
             }
         }
 
@@ -230,7 +230,7 @@ public final class ConfigPayloadExtractor {
                         StandardCharsets.UTF_8
                 );
 
-            } catch (Exception ignore) {
+            } catch (Exception _) {
             }
         }
 

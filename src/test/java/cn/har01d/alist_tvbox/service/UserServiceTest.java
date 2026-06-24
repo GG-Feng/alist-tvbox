@@ -217,9 +217,9 @@ class UserServiceTest {
         assertEquals(2, sessions.size());
         SessionDto current = sessions.stream().filter(SessionDto::isCurrent).findFirst().orElseThrow();
         assertEquals(11, current.getId());
-        assertEquals("1.2.3.4", sessions.get(0).getLoginIp());
-        assertEquals("Chrome 120", sessions.get(0).getBrowser());
-        assertEquals("Windows", sessions.get(0).getOs());
+        assertEquals("1.2.3.4", sessions.getFirst().getLoginIp());
+        assertEquals("Chrome 120", sessions.getFirst().getBrowser());
+        assertEquals("Windows", sessions.getFirst().getOs());
         assertEquals("未知", sessions.get(1).getBrowser());
         SecurityContextHolder.clearContext();
     }

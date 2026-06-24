@@ -1,14 +1,12 @@
 {
-  "resources": {
-    "includes": [
-      {"pattern": "ua.txt"},
-      {"pattern": "shares.txt"},
-      {"pattern": "115_shares.txt"},
-      {"pattern": "channels.json"},
-      {"pattern": "channels.txt"},
-      {"pattern": "countries.json"},
-      {"pattern": "META-INF/services/org.flywaydb.core.api.migration.JavaMigration"},
-      {"pattern": "db/migration/.*"}
+  "resources": [
+      {"glob": "ua.txt"},
+      {"glob": "shares.txt"},
+      {"glob": "115_shares.txt"},
+      {"glob": "channels.json"},
+      {"glob": "channels.txt"},
+      {"glob": "countries.json"},
+      {"glob": "META-INF/services/org.flywaydb.core.api.migration.JavaMigration"},
+      {"glob": "db/migration/**"}
     ]
-  }
 }

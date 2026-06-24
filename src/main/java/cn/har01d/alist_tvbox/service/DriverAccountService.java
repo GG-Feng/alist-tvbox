@@ -139,10 +139,10 @@ public class DriverAccountService {
         log.info("fix chunk size");
         List<DriverAccount> accounts = driverAccountRepository.findAll();
         for (var account : accounts) {
-            int chunkSize = 256;
-            switch (account.getType()) {
-                case PAN115, OPEN115, BAIDU, THUNDER, CLOUD189 -> chunkSize = 1024;
-            }
+            int chunkSize = switch (account.getType()) {
+                case PAN115, OPEN115, BAIDU, THUNDER, CLOUD189 -> 1024;
+                default ->256;
+            };
             String json = account.getAddition();
             if (StringUtils.isBlank(json)) {
                 json = "{}";
@@ -668,7 +668,7 @@ public class DriverAccountService {
                 return Map.of();
             }
             return data;
-        } catch (Exception e) {
+        } catch (Exception _) {
             return Map.of();
         }
     }

@@ -14,7 +14,7 @@ public class V3__Fix_null_sort_order extends BaseJavaMigration {
     public void migrate(Context context) throws Exception {
         Connection connection = context.getConnection();
 
-        System.out.println("V3: Fixing NULL sort_order values and normalizing column names");
+        IO.println("V3: Fixing NULL sort_order values and normalizing column names");
 
         // Fix NULL values in sort_order columns
         execute(connection, "UPDATE site SET sort_order = 0 WHERE sort_order IS NULL");
@@ -32,7 +32,7 @@ public class V3__Fix_null_sort_order extends BaseJavaMigration {
         // Normalize all reserved word columns to lowercase
         normalizeReservedWordColumns(connection);
 
-        System.out.println("V3: Migration completed successfully");
+        IO.println("V3: Migration completed successfully");
     }
 
     private void normalizeSettingColumn(Connection connection) {
@@ -53,13 +53,13 @@ public class V3__Fix_null_sort_order extends BaseJavaMigration {
 
                 if (hasUppercase && !hasLowercase) {
                     // New installation: rename SVALUE to lowercase svalue
-                    System.out.println("V3: Renaming SETTING.SVALUE to svalue");
+                    IO.println("V3: Renaming SETTING.SVALUE to svalue");
                     execute(connection, "ALTER TABLE SETTING ADD COLUMN \"svalue\" TEXT");
                     execute(connection, "UPDATE SETTING SET \"svalue\" = SVALUE");
                     execute(connection, "ALTER TABLE SETTING DROP COLUMN SVALUE");
-                    System.out.println("V3: Successfully normalized SETTING.SVALUE to svalue");
+                    IO.println("V3: Successfully normalized SETTING.SVALUE to svalue");
                 } else if (hasLowercase) {
-                    System.out.println("V3: SETTING.svalue already correct (old user or already migrated)");
+                    IO.println("V3: SETTING.svalue already correct (old user or already migrated)");
                 }
             }
         } catch (Exception e) {
@@ -100,7 +100,7 @@ public class V3__Fix_null_sort_order extends BaseJavaMigration {
                 }
 
                 if (hasUpper && !hasLower) {
-                    System.out.println("V3: Normalizing " + table + "." + upperName + " to " + lowerName);
+                    IO.println("V3: Normalizing " + table + "." + upperName + " to " + lowerName);
                     execute(connection, "ALTER TABLE " + table + " ADD COLUMN \"" + lowerName + "\" " + type);
                     execute(connection, "UPDATE " + table + " SET \"" + lowerName + "\" = \"" + upperName + "\"");
                     execute(connection, "ALTER TABLE " + table + " DROP COLUMN \"" + upperName + "\"");

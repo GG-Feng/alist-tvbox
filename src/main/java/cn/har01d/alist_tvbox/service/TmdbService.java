@@ -160,7 +160,7 @@ public class TmdbService {
 
     public void sync() {
         var page = metaRepository.findAll(PageRequest.of(1, 1, Sort.Direction.DESC, "id"));
-        if (page.hasContent() && page.getContent().get(0).getId() < 500000) {
+        if (page.hasContent() && page.getContent().getFirst().getId() < 500000) {
             new Thread(this::syncMeta).start();
         }
     }
@@ -740,7 +740,7 @@ public class TmdbService {
                 return null;
             }
             if (!list.getResults().isEmpty()) {
-                return getById(type, list.getResults().get(0).getId());
+                return getById(type, list.getResults().getFirst().getId());
             }
         }
         return null;

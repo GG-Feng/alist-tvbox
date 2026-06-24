@@ -17,11 +17,11 @@ class FileNameComparatorTest {
     void sort() {
         List<String> list = Arrays.asList("04  1  10  2  20  20.0 03.1 20.1  2.1  3 test1 config 03 t1 中文1 中文2 中文10 中文3.4 中文0.txt t10  t11  t2  t2.2  t3  t4.4.txt  t4.txt".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
@@ -32,142 +32,142 @@ class FileNameComparatorTest {
 //        Collections.sort(files);
 //        System.out.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort0() {
         List<String> list = Arrays.asList("中文 第十二集 测试 Test Hello 第十三集 第五集 第零集 第一集 第二集 第四集 第六集 第三集 第七集 第八集 第九集 第十集 第十一集".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort1() {
         List<String> list = Arrays.asList("S02E01 中文 3 03 test S01E01 test1 测试".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort2() {
         List<String> list = Arrays.asList("03.1 3 03".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort3() {
         List<String> list = Arrays.asList("T3 T3A T3.0 T3.0X".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort4() {
         List<String> list = Arrays.asList("S01E02 S02E01 S02E02 S01E01 S01E03 S01E04".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
         List<String> expected = Arrays.asList("S01E01 S01E02 S01E03 S01E04 S02E01 S02E02".split("\\s+"));
         Assertions.assertEquals(expected, list);
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort5() {
         List<String> list = Arrays.asList("测试（2022）S01E02 测试（2022）S02E01 测试（2022）S02E02 测试（2022）S01E1 测试（2022）S01E03 测试（2022）S01E04".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
         List<String> expected = Arrays.asList("测试（2022）S01E1 测试（2022）S01E02 测试（2022）S01E03 测试（2022）S01E04 测试（2022）S02E01 测试（2022）S02E02".split("\\s+"));
         Assertions.assertEquals(expected, list);
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort6() {
         List<String> list = Arrays.asList("测试（2022）S01E02 测试（2022）S02E01 测试（2022）S02E02 测试（2022）S01E1 测试（2022）S01E03_1 测试（2022）S01E014".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
         List<String> expected = Arrays.asList("测试（2022）S01E1 测试（2022）S01E02 测试（2022）S01E03_1 测试（2022）S01E014 测试（2022）S02E01 测试（2022）S02E02".split("\\s+"));
         Assertions.assertEquals(expected, list);
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort7() {
         List<String> list = Arrays.asList("001 002 003 004 010 011 012 020 021 022 023 030 100 101 102 110 111 112".split("\\s+"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
         List<String> expected = Arrays.asList("001 002 003 004 010 011 012 020 021 022 023 030 100 101 102 110 111 112".split("\\s+"));
         Assertions.assertEquals(expected, list);
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort8() {
         List<String> list = new ArrayList<>(List.of("仙逆.2023.S01E81.第 81 集.2160p.WEB-DL.DDP2.0.H265.mkv", "仙逆2023.S01E80.第 80 集.2160p.WEB-DL.DDP2.0.H265.mkv", "仙逆2023.S01E01.离乡.2160p.WEB-DL.DDP2.0.H265.mkv"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
         List<String> expected = List.of("仙逆2023.S01E01.离乡.2160p.WEB-DL.DDP2.0.H265.mkv", "仙逆2023.S01E80.第 80 集.2160p.WEB-DL.DDP2.0.H265.mkv", "仙逆.2023.S01E81.第 81 集.2160p.WEB-DL.DDP2.0.H265.mkv");
         Assertions.assertEquals(expected, list);
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort9() {
         List<String> list = new ArrayList<>(List.of("20250321-第1期下.mp4", "20250321-第1期中.mp4", "20250321-第1期上.mp4"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
         List<String> expected = List.of("20250321-第1期上.mp4", "20250321-第1期中.mp4", "20250321-第1期下.mp4");
         Assertions.assertEquals(expected, list);
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
     void sort10() {
         List<String> list = new ArrayList<>(List.of("吞噬星空 - S01E39 - 第 39 集.mkv", "吞噬星空 - S01E101 - 第 101 集.mkv", "吞噬星空 - S01E40 - 第 40 集.mkv"));
         List<FileNameInfo> files = list.stream().map(FileNameInfo::new).collect(Collectors.toList());
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
         list.sort(Comparator.comparing(FileNameInfo::new));
         List<String> expected = List.of("吞噬星空 - S01E39 - 第 39 集.mkv", "吞噬星空 - S01E40 - 第 40 集.mkv", "吞噬星空 - S01E101 - 第 101 集.mkv");
         Assertions.assertEquals(expected, list);
-        System.out.println(list);
+        IO.println(list);
     }
 
     @Test
@@ -185,12 +185,12 @@ class FileNameComparatorTest {
                 Assertions.assertEquals(ret2, -ret1);
             }
         }
-        System.out.println(files);
+        IO.println(files);
         Collections.sort(files);
-        System.out.println(files);
+        IO.println(files);
 
         list.sort(Comparator.comparing(FileNameInfo::new));
-        System.out.println(list);
+        IO.println(list);
 
     }
 

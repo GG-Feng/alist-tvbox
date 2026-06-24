@@ -168,7 +168,7 @@ class SyncServiceTest {
 
         // Then - 验证两次导入都成功
         assertEquals(2, importedCounts.size());
-        assertEquals(1, importedCounts.get(0));
+        assertEquals(1, importedCounts.getFirst());
         assertEquals(1, importedCounts.get(1));
     }
 

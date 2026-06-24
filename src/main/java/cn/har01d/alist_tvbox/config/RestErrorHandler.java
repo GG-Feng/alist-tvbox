@@ -20,8 +20,8 @@ public class RestErrorHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body, HttpHeaders headers, HttpStatusCode statusCode, WebRequest request) {
         log.warn("", ex);
-        if (ex instanceof HttpMediaTypeException) {
-            log.warn("body: {} {}, supportedMediaTypes: {}", ((HttpMediaTypeException) ex).getBody(), ((HttpMediaTypeException) ex).getSupportedMediaTypes());
+        if (ex instanceof HttpMediaTypeException exception) {
+            log.warn("body: {} {}, supportedMediaTypes: {}", exception.getBody(), exception.getSupportedMediaTypes());
         }
         return super.handleExceptionInternal(ex, body, headers, statusCode, request);
     }

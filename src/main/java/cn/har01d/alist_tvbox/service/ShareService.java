@@ -776,7 +776,7 @@ public class ShareService {
             try {
                 String code = objectMapper.readTree(account.getAddition()).get("device_id").asText();
                 node.put("device_id", code);
-            } catch (JsonProcessingException ex) {
+            } catch (JsonProcessingException _) {
                 // ignore
             }
         });
@@ -787,7 +787,7 @@ public class ShareService {
             try {
                 String code = objectMapper.readTree(account.getAddition()).get("delete_code").asText();
                 node.put("delete_code", code);
-            } catch (JsonProcessingException ex) {
+            } catch (JsonProcessingException _) {
                 // ignore
             }
         });
@@ -807,7 +807,7 @@ public class ShareService {
     private String getAvailableAliRefreshToken(String id) {
         try {
             return accountService.getAliRefreshToken(id);
-        } catch (RuntimeException e) {
+        } catch (RuntimeException _) {
             return "";
         }
     }
@@ -815,7 +815,7 @@ public class ShareService {
     private String getAvailableAliOpenRefreshToken(String id) {
         try {
             return accountService.getAliOpenRefreshToken(id);
-        } catch (RuntimeException e) {
+        } catch (RuntimeException _) {
             return "";
         }
     }
@@ -1254,8 +1254,8 @@ public class ShareService {
 
         for (int i = 0; i < 3; i++) {
             FsResponse response = aListService.listFiles(site, path, 1, 1);
-            if (response.getTotal() == 1 && response.getFiles().get(0).getType() == 1) {
-                path = path + "/" + response.getFiles().get(0).getName();
+            if (response.getTotal() == 1 && response.getFiles().getFirst().getType() == 1) {
+                path = path + "/" + response.getFiles().getFirst().getName();
             } else {
                 break;
             }

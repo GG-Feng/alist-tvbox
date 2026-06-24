@@ -275,7 +275,7 @@ public class SettingService {
     private List<String> listTables() {
         return jdbcTemplate.query(
                 "SHOW TABLES",
-                (rs, rowNum) -> rs.getString(1)
+                (rs, _) -> rs.getString(1)
         );
     }
 

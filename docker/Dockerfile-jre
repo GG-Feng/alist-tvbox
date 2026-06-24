@@ -1,4 +1,4 @@
-FROM amazoncorretto:21-alpine AS corretto-deps
+FROM amazoncorretto:25$1 AS corretto-deps
 
 COPY target/alist-tvbox-1.0.jar /app/app.jar
 
@@ -12,7 +12,7 @@ RUN unzip /app/app.jar -d temp &&  \
       --module-path="./temp/BOOT-INF/lib/*" \
       /app/app.jar > /modules.txt
 
-FROM amazoncorretto:21-alpine AS corretto-jdk
+FROM amazoncorretto:25$1 AS corretto-jdk
 
 COPY --from=corretto-deps /modules.txt /modules.txt
 

@@ -107,7 +107,7 @@ class SubscriptionServiceGlobalConfigTest {
         config.put("sites", sites);
 
         assertEquals(1, sites.size());
-        assertEquals("site1", sites.get(0).get("key"));
+        assertEquals("site1", sites.getFirst().get("key"));
     }
 
     @Test
@@ -178,7 +178,7 @@ class SubscriptionServiceGlobalConfigTest {
         config.put("sites", sites);
 
         assertEquals(1, sites.size());
-        assertEquals("site1", sites.get(0).get("key"));
+        assertEquals("site1", sites.getFirst().get("key"));
     }
 
     @Test
@@ -213,6 +213,6 @@ class SubscriptionServiceGlobalConfigTest {
         config.put("sites", sites);
 
         assertEquals(1, sites.size());
-        assertEquals("siteX", sites.get(0).get("key")); // siteX 未被排除
+        assertEquals("siteX", sites.getFirst().get("key")); // siteX 未被排除
     }
 }

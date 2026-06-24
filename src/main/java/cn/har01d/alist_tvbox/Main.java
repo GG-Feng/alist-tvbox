@@ -67,7 +67,7 @@ public class Main {
         }
         ObjectMapper objectMapper = new ObjectMapper();
         String json = objectMapper.writeValueAsString(result);
-        System.out.println("Working Directory = " + System.getProperty("user.dir"));
+        IO.println("Working Directory = " + System.getProperty("user.dir"));
         Path path = Path.of(System.getProperty("user.dir") + "/src/main/resources/META-INF/native-image/reflect-config.json");
         Files.writeString(path, json);
     }
@@ -109,7 +109,7 @@ public class Main {
         try {
             return Class.forName(packageName + "."
                     + className.substring(0, className.lastIndexOf('.')));
-        } catch (ClassNotFoundException e) {
+        } catch (ClassNotFoundException _) {
             // handle the exception
         }
         return null;

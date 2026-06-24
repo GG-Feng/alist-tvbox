@@ -310,7 +310,7 @@ public class AListService {
                 .map(Response::getData)
                 .map(FsResponseV2::getFiles)
                 .filter(l -> !l.isEmpty())
-                .map(l -> l.get(0))
+                .map(l -> l.getFirst())
                 .orElse(null);
         if (fsInfo != null) {
             FsDetail fsDetail = new FsDetail();

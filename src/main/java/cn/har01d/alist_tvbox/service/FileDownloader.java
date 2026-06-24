@@ -22,7 +22,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.time.Duration;
@@ -168,7 +167,7 @@ public class FileDownloader {
                 if (retry > 0) {
                     try {
                         Thread.sleep(5000);
-                    } catch (InterruptedException ie) {
+                    } catch (InterruptedException _) {
                         Thread.currentThread().interrupt();
                         return;
                     }
@@ -216,8 +215,8 @@ public class FileDownloader {
 
     public void downloadZx(Task task) throws IOException {
         String localVersion = getLocalVersion(zxVersionFile, "0.0");
-        if ("0.0".equals(localVersion) && Files.exists(Paths.get("/zx.zip"))) {
-            Files.copy(Paths.get("/zx.zip"), zxZip, StandardCopyOption.REPLACE_EXISTING);
+        if ("0.0".equals(localVersion) && Files.exists(Path.of("/zx.zip"))) {
+            Files.copy(Path.of("/zx.zip"), zxZip, StandardCopyOption.REPLACE_EXISTING);
         }
 
         String remoteVersion = getZxVersion();
@@ -367,7 +366,7 @@ public class FileDownloader {
 
     private String getLocalVersion(Path path, String defaultValue) throws IOException {
         if (Files.exists(path)) {
-            return Files.readAllLines(path).get(0).trim();
+            return Files.readAllLines(path).getFirst().trim();
         }
         return defaultValue;
     }
@@ -423,7 +422,7 @@ public class FileDownloader {
         try {
             unzipWithApacheCommons(zipFile, destDir);
             return;
-        } catch (NoSuchFileException e) {
+        } catch (NoSuchFileException _) {
             throw new IllegalArgumentException("Zip file does not exist: " + zipFile);
         } catch (Exception e) {
             log.warn("Apache Commons Compress failed", e);
@@ -438,7 +437,7 @@ public class FileDownloader {
 
         try {
             unzipWithSystemCommand(zipFile, destDir);
-        } catch (InterruptedException e) {
+        } catch (InterruptedException _) {
             Thread.currentThread().interrupt();
         }
     }
@@ -449,7 +448,7 @@ public class FileDownloader {
             Enumeration<ZipArchiveEntry> entries = zip.getEntries();
             while (entries.hasMoreElements()) {
                 ZipArchiveEntry entry = entries.nextElement();
-                Path entryPath = Paths.get(destDir.toString(), entry.getName()).normalize();
+                Path entryPath = Path.of(destDir.toString(), entry.getName()).normalize();
 
                 if (!entryPath.startsWith(destDir.normalize())) {
                     throw new IOException("Bad ZIP entry: " + entry.getName());
@@ -474,7 +473,7 @@ public class FileDownloader {
             Enumeration<? extends ZipEntry> entries = zip.entries();
             while (entries.hasMoreElements()) {
                 ZipEntry entry = entries.nextElement();
-                Path entryPath = Paths.get(destDir.toString(), entry.getName()).normalize();
+                Path entryPath = Path.of(destDir.toString(), entry.getName()).normalize();
 
                 if (!entryPath.startsWith(destDir.normalize())) {
                     throw new IOException("Bad ZIP entry: " + entry.getName());
@@ -566,7 +565,7 @@ public class FileDownloader {
             if (!executor.awaitTermination(5, TimeUnit.SECONDS)) {
                 executor.shutdownNow();
             }
-        } catch (InterruptedException e) {
+        } catch (InterruptedException _) {
             executor.shutdownNow();
             Thread.currentThread().interrupt();
         }

@@ -209,7 +209,7 @@ public class OfflineDownloadService {
             if (!handlerMap.containsKey(type)) {
                 throw new BadRequestException("不支持的离线下载类型: " + value);
             }
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException _) {
             throw new BadRequestException("不支持的离线下载类型: " + value);
         }
         return value;

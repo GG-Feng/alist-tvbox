@@ -467,7 +467,7 @@ public class FeiniuService {
                 return "";
             }
             return String.format(Locale.US, "%.1f", score);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             return value;
         }
     }
@@ -582,7 +582,7 @@ public class FeiniuService {
         }
         try {
             return apiClient.getStream(site, token, mediaGuid);
-        } catch (Exception ignored) {
+        } catch (Exception _) {
             return null;
         }
     }
@@ -635,7 +635,7 @@ public class FeiniuService {
 
         try {
             return apiClient.startPlay(site, token, body);
-        } catch (Exception ignored) {
+        } catch (Exception _) {
             return null;
         }
     }
@@ -979,7 +979,7 @@ public class FeiniuService {
         private String host() {
             try {
                 return new URL(value).getHost();
-            } catch (Exception e) {
+            } catch (Exception _) {
                 return value;
             }
         }
